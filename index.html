@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 全球技術峰會 - 行程表</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-color: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .search-container {
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        .schedule {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .talk-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .talk-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .talk-card.lunch {
+            border-left-color: var(--accent-color);
+            background-color: #f0fdf4;
+            text-align: center;
+        }
+
+        .time-slot {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .talk-title {
+            font-size: 1.25rem;
+            margin: 0.5rem 0;
+            font-weight: 800;
+        }
+
+        .speakers {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .categories {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .category-tag {
+            background: #eff6ff;
+            color: #3b82f6;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container" style="padding: 0;">
+        <h1>2026 全球技術峰會</h1>
+        <p style="color: var(--text-muted); margin: 0.5rem 0;">2026年6月10日 | 10:00 AM - 05:40 PM</p>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="依類別搜尋 (例如：AI, Web, Cloud)...">
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="scheduleList" class="schedule">
+        <!-- 內容將由 JavaScript 動態生成 -->
+    </div>
+</div>
+
+<script>
+    // 預留位置資料
+    const talksData = [
+        {
+            title: "生成式 AI 在企業端的應用趨勢",
+            speakers: ["林小明", "張大華"],
+            categories: ["AI", "Enterprise", "Trend"],
+            duration: 60,
+            description: "探討生成式 AI 如何改變現代企業的運作模式，以及如何克服導入過程中的挑戰。"
+        },
+        {
+            title: "微服務架構的現代化轉型",
+            speakers: ["王大同"],
+            categories: ["Web", "Cloud", "Microservices"],
+            duration: 60,
+            description: "分享從單體架構遷移至微服務的最佳實踐，包含服務發現、容錯機制與自動擴展。"
+        },
+        {
+            title: "零信任資安：從概念到實踐",
+            speakers: ["李美玲", "陳志遠"],
+            categories: ["Security", "Network"],
+            duration: 60,
+            description: "深入剖析零信任架構的核心原則，並展示如何在混合雲環境中實施身分驗證與授權。"
+        },
+        {
+            title: "邊緣運算與 IoT 的完美結合",
+            speakers: ["趙一龍"],
+            categories: ["Edge", "IoT", "Performance"],
+            duration: 60,
+            description: "介紹邊緣運算如何降低延遲，提升物聯網設備的即時反應能力與資料安全性。"
+        },
+        {
+            title: "WebAssembly：瀏覽器的高性能未來",
+            speakers: ["孫悟空", "貝吉塔"],
+            categories: ["Web", "Wasm", "Performance"],
+            duration: 60,
+            description: "展示 Wasm 在前端開發中的潛力，如何讓瀏覽器也能執行接近原生效能的應用程式。"
+        },
+        {
+            title: "雲端原生資料庫的演進之路",
+            speakers: ["周杰倫"],
+            categories: ["Database", "Cloud", "SQL"],
+            duration: 60,
+            description: "探討雲端原生資料庫的架構優勢，以及如何應對全球化業務帶來的資料一致性挑戰。"
+        }
+    ];
+
+    const START_TIME = "10:00";
+    const GAP = 10; // 分鐘
+    const LUNCH_DURATION = 60; // 分鐘
+
+    function formatTime(minutes) {
+        const h = Math.floor(minutes / 60);
+        const m = minutes % 60;
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const displayH = h > 12 ? h - 12 : (h === 0 ? 12 : h);
+        return `${displayH.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${ampm}`;
+    }
+
+    function timeToMinutes(timeStr) {
+        const [h, m] = timeStr.split(':').map(Number);
+        return h * 60 + m;
+    }
+
+    function renderSchedule(filter = "") {
+        const list = document.getElementById('scheduleList');
+        list.innerHTML = "";
+        
+        let currentMinutes = timeToMinutes(START_TIME);
+        let resultsFound = false;
+
+        talksData.forEach((talk, index) => {
+            // 檢查是否符合搜尋過濾
+            const matchesFilter = filter === "" || talk.categories.some(cat => cat.toLowerCase().includes(filter.toLowerCase()));
+            
+            const startStr = formatTime(currentMinutes);
+            const endStr = formatTime(currentMinutes + talk.duration);
+
+            if (matchesFilter) {
+                resultsFound = true;
+                const card = document.createElement('div');
+                card.className = 'talk-card';
+                card.innerHTML = `
+                    <span class="time-slot">${startStr} - ${endStr}</span>
+                    <div class="talk-title">${talk.title}</div>
+                    <div class="speakers">講者：${talk.speakers.join(' & ')}</div>
+                    <div class="categories">
+                        ${talk.categories.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                    </div>
+                    <div class="description">${talk.description}</div>
+                `;
+                list.appendChild(card);
+            }
+
+            currentMinutes += talk.duration;
+
+            // 插播午休 (在第 3 場結束後)
+            if (index === 2) {
+                const lunchStartStr = formatTime(currentMinutes);
+                currentMinutes += LUNCH_DURATION;
+                const lunchEndStr = formatTime(currentMinutes);
+
+                if (filter === "") {
+                    const lunchCard = document.createElement('div');
+                    lunchCard.className = 'talk-card lunch';
+                    lunchCard.innerHTML = `
+                        <span class="time-slot">${lunchStartStr} - ${lunchEndStr}</span>
+                        <div class="talk-title">🍱 午休時間 (Lunch Break)</div>
+                        <p style="margin:0; color:var(--text-muted);">補充能量，稍後精彩繼續</p>
+                    `;
+                    list.appendChild(lunchCard);
+                }
+            } else if (index < talksData.length - 1) {
+                // 一般過渡時間
+                currentMinutes += GAP;
+            }
+        });
+
+        if (!resultsFound) {
+            list.innerHTML = `<div class="no-results">找不到符合「${filter}」類別的講座。</div>`;
+        }
+    }
+
+    // 初始化與搜尋監聽
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        renderSchedule(e.target.value);
+    });
+
+    // 首次渲染
+    renderSchedule();
+</script>
+
+</body>
+</html>
